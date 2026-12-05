@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gut &amp; Gains</title>
+<meta name="theme-color" content="#1d6a43">
+<meta name="description" content="Gut-friendly muscle-building meal plans, meal prep, cooking guides and gamified workouts.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gut &amp; Gains">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and playful: a pocket coach that rewards you, calm about food, loud about wins
+   IDEA a kitchen binder crossed with a game character sheet: XP bar, quests and badges sit on top of the recipe cards
+   PICTURE today's quest board and macro meters; in cook and workout mode a large animated diagram fills the top
+   COLOUR leaf green field, white ground, beet for protein and XP, ferment amber for cultures and streaks
+   TYPE Outfit display + Inter text
+   LAYOUT phone first: green status band, single column, bottom tab bar; 760px centred column on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14231b,#e8efe9);--mut:light-dark(#56695e,#9fb2a6);--sur:light-dark(#f2f6f1,#16241c);--line:light-dark(#d9e3db,#26382d);--leaf:light-dark(#1d6a43,#2f8a5a);--leaf2:light-dark(#e3f1e7,#1b3326);--beet:light-dark(#b3124e,#ff5c8f);--amb:light-dark(#c77a00,#ffb547);--wood:#c9935a;--steel:light-dark(#8b9a92,#6f8077)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:26px;font-weight:800}
+h2{font-size:26px;font-weight:800;margin-bottom:4px}
+h3{font-size:18px;font-weight:700}
+.top{background:var(--leaf);color:#fff;padding:12px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));padding-top:max(12px,env(safe-area-inset-top));position:sticky;top:0;z-index:4}
+.tin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.lvl{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 230px}
+.lvb{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--leaf);display:grid;place-items:center;font:800 18px Outfit,sans-serif}
+.lvi{flex:1;font-size:13px;line-height:1.3}
+.lvi b{font-weight:600}
+.xpbar{height:8px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:4px}
+.xpbar i{display:block;height:100%;background:#ffd34d;border-radius:9px;transition:width .5s}
+.streak{display:flex;align-items:center;gap:3px;font:700 15px Outfit,sans-serif;white-space:nowrap}
+.streak svg{width:18px;height:18px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.view{display:none;padding-top:16px}
+.view.on{display:block}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs button{background:none;border:0;color:var(--mut);font:600 12px Inter,sans-serif;padding:8px 2px 10px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{color:var(--leaf)}
+button,select,input{font:inherit}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--leaf);background:var(--leaf);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--leaf)}
+.btn.beet{background:var(--beet);border-color:var(--beet)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.card{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.hi{background:var(--leaf2);border-color:transparent}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row.sb{justify-content:space-between}
+.q{margin-bottom:22px}
+.ql{display:block;font-weight:600;margin-bottom:8px}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.field label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.field input,.field select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kpi b{display:block;font:800 19px Outfit,sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.days button{flex:none;min-width:50px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;position:relative}
+.days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button.today::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--beet)}
+.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 10px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--beet);border-radius:99px;transition:width .4s}
+.meter i.pl{opacity:.28}
+.meter.fib i{background:var(--leaf)}
+.mrow{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.mrow b{white-space:nowrap}
+.plants{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:6px}
+.plants i{aspect-ratio:1;border-radius:5px;background:var(--line)}
+.plants i.f{background:var(--leaf)}
+.quest{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.quest:last-child{border-bottom:0}
+.qi{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.quest.done .qi{background:var(--leaf);border-color:var(--leaf)}
+.quest.done .qt{color:var(--mut);text-decoration:line-through}
+.qx{font:700 14px Outfit,sans-serif;color:var(--beet);white-space:nowrap}
+.qbtn{min-height:40px;min-width:44px;padding:4px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.meal{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.thumb{width:96px;height:72px;border-radius:12px;background:var(--leaf2);overflow:hidden}
+.thumb svg{width:100%;height:100%}
+.thumb *{animation:none!important}
+.slot{font-size:13px;color:var(--mut);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.tag.p{color:var(--beet);border-color:color-mix(in srgb,var(--beet) 40%,transparent)}
+.tag.g{color:var(--leaf)}
+.tag.fe{color:var(--amb);border-color:color-mix(in srgb,var(--amb) 40%,transparent)}
+.tag.pr{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ate[aria-pressed=true]{background:var(--beet);border-color:var(--beet);color:#fff}
+.empty{padding:20px;text-align:center;color:var(--mut)}
+.guide li{margin-bottom:8px}
+.search{width:100%;min-height:46px;font-size:16px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.groc h3{margin:16px 0 6px}
+.groc label{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+.groc input{width:22px;height:22px;accent-color:var(--leaf);flex:none}
+.groc label.done span{text-decoration:line-through;color:var(--mut)}
+.groc small{margin-left:auto;color:var(--mut);white-space:nowrap;padding-left:8px}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th,.ctab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctab th{color:var(--mut);font-weight:600;font-size:13px}
+.ctab td:first-child{font-weight:600;white-space:nowrap}
+.fz{color:#2f7fbf;font-weight:600;font-size:12px;white-space:nowrap}
+.fr{color:var(--leaf);font-weight:600;font-size:12px;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}
+.ov.on{display:flex}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.chead h3{flex:1;font-size:17px}
+.x{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stage{background:var(--leaf2);flex:0 0 auto;height:min(36vh,300px);position:relative}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.cbody{flex:1;overflow-y:auto;padding:16px;max-width:760px;width:100%;margin:0 auto}
+.prog{display:flex;gap:4px;margin-bottom:12px}
+.prog i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.prog i.d{background:var(--leaf)}
+.stext{font-size:19px;line-height:1.5;margin:6px 0 12px}
+.tip{background:var(--sur);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--mut);margin:8px 0}
+.timer{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.timer b{font:800 34px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.timer.ring b{color:var(--beet)}
+.cfoot{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);max-width:760px;width:100%;margin:0 auto}
+.ingl{list-style:none;padding:0;margin:0}
+.ingl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ingl li.miss span:first-child::after{content:" · buy";color:var(--beet);font-size:13px}
+.rl{font-size:13px;font-weight:600;color:var(--beet)}
+.note{font-size:13px;color:var(--mut);margin:18px 0}
+/* train */
+.boss{background:var(--ink);color:var(--bg);border:0}
+.boss .meter{background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.boss .meter i{background:#ffd34d}
+.exl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.exl:last-child{border-bottom:0}
+.exl .fg{width:64px;height:64px;border-radius:12px;background:var(--bg)}
+.exl small{color:var(--mut);display:block;font-size:13px}
+.sets{display:grid;gap:8px;margin:10px 0}
+.set{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 54px;gap:8px;align-items:center}
+.set.nw{grid-template-columns:32px minmax(0,1fr) 54px}
+.set>span{font:700 16px Outfit,sans-serif;color:var(--mut);text-align:center}
+.set input{width:100%;min-height:48px;font-size:18px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.set .ck{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.set.done .ck{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.set.done input{border-color:var(--leaf)}
+.shead{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 54px;gap:8px;font-size:13px;color:var(--mut);text-align:center}
+.shead.nw{grid-template-columns:32px minmax(0,1fr) 54px}
+.rest{position:sticky;bottom:0;background:var(--beet);color:#fff;border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:12px;margin-top:8px}
+.rest.on{display:flex}
+.rest b{font:800 26px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.rest button{margin-left:auto;background:#fff;color:var(--beet);border:0;border-radius:10px;min-height:44px;padding:6px 14px;font-weight:700;cursor:pointer}
+.hist li{padding:6px 0;border-bottom:1px solid var(--line);list-style:none}
+.hist{padding:0;margin:0}
+/* me */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.badge{text-align:center;font-size:13px;line-height:1.3}
+.badge svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.badge.lock{opacity:.35;filter:grayscale(1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px}
+.stat b{display:block;font:800 26px Outfit,sans-serif}
+.stat span{font-size:13px;color:var(--mut)}
+/* toasts & level up */
+.toasts{position:fixed;left:0;right:0;top:calc(80px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:30}
+.toast{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:600;font-size:15px;animation:tin 2.4s ease forwards}
+.toast b{color:#ffd34d}
+@keyframes tin{0%{opacity:0;transform:translateY(-10px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.lvup{position:fixed;inset:0;background:rgba(10,20,14,.72);z-index:40;display:none;align-items:center;justify-content:center;padding:24px}
+.lvup.on{display:flex}
+.lvcard{background:var(--bg);border-radius:24px;padding:28px 22px;text-align:center;max-width:340px;width:100%;position:relative;overflow:hidden}
+.lvcard .big{font:800 72px/1 Outfit,sans-serif;color:var(--leaf)}
+.conf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(10,20,14,.6);z-index:35;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--bg);border-radius:20px 20px 0 0;padding:20px 16px;padding-bottom:max(20px,env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:80vh;overflow-y:auto}
+/* animations */
+.a-chop{animation:chop .7s ease-in-out infinite;transform-box:fill-box;transform-origin:90% 90%}
+@keyframes chop{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.a-slide{animation:slide 1.4s linear infinite}
+@keyframes slide{from{transform:translateX(0);opacity:1}to{transform:translateX(40px);opacity:0}}
+.a-jig{animation:jig .5s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes jig{from{transform:translate(-3px,0)}to{transform:translate(3px,-6px)}}
+.a-flick{animation:flick .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+.a-rise{animation:rise 1.6s ease-in infinite;transform-box:fill-box}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.a-steam{animation:steam 2.2s ease-out infinite;transform-box:fill-box}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}40%{opacity:.7}100%{transform:translateY(-30px);opacity:0}}
+.a-spin{animation:spin 1s linear infinite;transform-box:fill-box;transform-origin:center}
+.a-slow{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-stir{animation:stir 1.6s linear infinite;transform-origin:160px 120px}
+@keyframes stir{0%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}100%{transform:rotate(-18deg)}}
+.a-glow{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.a-drop{animation:drop 2.4s ease-in infinite;transform-box:fill-box}
+@keyframes drop{0%{transform:translateY(-90px);opacity:0}15%{opacity:1}55%,100%{transform:translateY(0);opacity:1}}
+.a-wave{stroke-dasharray:8 8;animation:wave .8s linear infinite}
+@keyframes wave{to{stroke-dashoffset:-16}}
+.a-turn{animation:turn 3s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes turn{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:700px){.meal{grid-template-columns:140px minmax(0,1fr)}.thumb{width:140px;height:100px}}
+@media(max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lvi .tt{display:none}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="tin">
+    <h1>Gut &amp; Gains</h1>
+    <div class="streak" id="streak" title="Day streak"></div>
+    <div class="lvl">
+      <div class="lvb" id="lvNum">1</div>
+      <div class="lvi"><b id="lvTitle">Sprout</b> <span class="tt" id="lvXp"></span><div class="xpbar"><i id="xpBar"></i></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PLAN -->
+  <section class="view on" id="v-plan">
+    <div class="days" id="days" aria-label="Day of week"></div>
+    <div id="questCard"></div>
+    <div class="card">
+      <div class="kpis" id="kpis"></div>
+      <div class="mrow"><span id="pLab">Protein</span><b id="pTxt"></b></div>
+      <div class="meter"><i class="pl" id="pPlan"></i><i id="pBar"></i></div>
+      <div class="mrow"><span>Fibre planned</span><b id="fTxt"></b></div>
+      <div class="meter fib"><i id="fBar"></i></div>
+      <div class="mrow"><span>Different plants this week (goal 30)</span><b id="plTxt"></b></div>
+      <div class="plants" id="plants" aria-hidden="true"></div>
+    </div>
+    <div id="meals"></div>
+    <button class="btn ghost wide" id="toShop" style="margin-bottom:12px">Shopping list for the week</button>
+    <details class="card guide">
+      <summary><b>How this plan works</b></summary>
+      <ul>
+        <li><b>Protein for muscle:</b> about 1.6 to 2.2 g per kg of body weight a day, split over 3 to 4 meals of 30 to 50 g, plus lifting 3 to 4 times a week.</li>
+        <li><b>Small calorie surplus:</b> about 10% above maintenance, aiming to gain 0.25 to 0.5% of body weight a week.</li>
+        <li><b>30 plants a week:</b> eating 30+ different plants a week is linked to a more diverse gut microbiome.</li>
+        <li><b>Fermented food daily:</b> kefir, yogurt, kimchi, sauerkraut, miso, tempeh. Add kimchi and kraut after cooking; heat kills the live cultures.</li>
+        <li><b>Build fibre slowly:</b> about 5 g more a week, with plenty of water.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- SHOP -->
+  <section class="view" id="v-shop">
+    <button class="btn ghost sm" data-go="plan">Back to plan</button>
+    <h2 style="margin-top:12px">Shopping list</h2>
+    <p class="hint" id="shopHint"></p>
+    <div class="chips" id="shopMode" style="margin-bottom:10px"></div>
+    <div class="acts"><button class="btn sm" id="copyList">Copy list</button><button class="btn ghost sm" id="clearChecks">Uncheck all</button></div>
+    <div class="groc" id="groc"></div>
+  </section>
+
+  <!-- RECIPES -->
+  <section class="view" id="v-rec">
+    <h2>Recipes</h2>
+    <p class="hint" id="recHint"></p>
+    <input class="search" id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes">
+    <div class="chips" id="recFilt" style="margin-bottom:14px"></div>
+    <div id="recList"></div>
+  </section>
+
+  <!-- PREP -->
+  <section class="view" id="v-prep">
+    <h2>Meal prep</h2>
+    <p class="hint">Cook once, eat for days. Pick your days and meals; recipes that keep well are chosen for you.</p>
+    <div class="card">
+      <div class="q"><span class="ql">Start on</span><div class="chips" id="pStart"></div></div>
+      <div class="q"><span class="ql">How many days?</span><div class="chips" id="pDays"></div></div>
+      <div class="q"><span class="ql">Which meals?</span><div class="chips" id="pSlots"></div></div>
+      <div class="q" style="margin-bottom:6px"><span class="ql">Different recipes per meal</span><div class="chips" id="pVar"></div></div>
+    </div>
+    <div id="prepOut"></div>
+  </section>
+
+  <!-- TRAIN -->
+  <section class="view" id="v-train">
+    <div id="trainOut"></div>
+  </section>
+
+  <!-- ME -->
+  <section class="view" id="v-me">
+    <div id="meTop"></div>
+    <h2 style="margin-top:18px">About you &amp; your kitchen</h2>
+    <p class="hint">The plan, recipes, prep and shopping list update as you change these.</p>
+    <div class="q"><span class="ql">Units</span><div class="chips" id="unitC"></div></div>
+    <div class="q"><span class="ql">Your body</span>
+      <div class="grid2">
+        <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="14" max="90"></div>
+        <div class="field"><label for="wt" id="wtL">Weight (kg)</label><input id="wt" type="number" inputmode="decimal" min="35" max="500"></div>
+        <div class="field"><label for="ht" id="htL">Height (cm)</label><input id="ht" type="number" inputmode="decimal" min="40" max="230"></div>
+        <div class="field"><label for="act">Activity</label><select id="act"><option value="1.4">Lifting 2 to 3 times a week, desk job</option><option value="1.55">Lifting 3 to 5 times a week</option><option value="1.7">Lifting and an active job</option></select></div>
+        <div class="field"><label for="mealsN">Meals a day</label><select id="mealsN"><option value="3">3</option><option value="4">4 (adds a snack)</option></select></div>
+      </div>
+    </div>
+    <div class="q"><span class="ql">What cooking gear do you have?</span><div class="chips" id="eqC"></div></div>
+    <div class="q"><span class="ql">How much time per meal?</span><div class="chips" id="timeC"></div></div>
+    <div class="q"><span class="ql">How does your gut feel?</span><p class="hint">Bloating from beans, onion or garlic suggests going lower-FODMAP at first.</p><div class="chips" id="gutC"></div></div>
+    <div class="q"><span class="ql">Leave out of my plan</span><div class="chips" id="avC"></div></div>
+    <div class="q"><span class="ql">What food do you already have at home?</span><p class="hint">Recipes using what you have rank higher and drop off your shopping list.</p><div id="pantry"></div></div>
+    <div class="card" id="install"></div>
+    <div class="card"><b>Reset everything</b><p class="hint">Clears your plan, XP, workouts and settings on this device.</p><button class="btn ghost sm" id="reset">Reset app data</button></div>
+    <p class="note">General guidance, not medical advice. If you have IBS, IBD, kidney disease, an eating disorder or an injury, check with a doctor, dietitian or physio. Nutrition figures are approximate.</p>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button data-v="plan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Plan</button>
+  <button data-v="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>Recipes</button>
+  <button data-v="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/><path d="M2 7h10M12 7h10"/></svg>Prep</button>
+  <button data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Train</button>
+  <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Me</button>
+</nav>
+
+<!-- cook overlay -->
+<div class="ov" id="cook" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="chead"><h3 id="cTitle"></h3><button class="x" id="cClose" aria-label="Close">×</button></div>
+  <div class="stage" id="stage"></div>
+  <div class="cbody"><div class="prog" id="cProg"></div><div class="slot" id="cStep"></div><div id="cMain"></div></div>
+  <div class="cfoot"><button class="btn ghost" id="cPrev">Back</button><button class="btn" id="cNext">Next step</button></div>
+</div>
+
+<!-- workout overlay -->
+<div class="ov" id="wk" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="chead"><h3 id="wTitle"></h3><button class="x" id="wClose" aria-label="Close workout">×</button></div>
+  <div class="stage" id="wStage"></div>
+  <div class="cbody"><div class="prog" id="wProg"></div><div id="wMain"></div>
+    <div class="rest" id="rest"><span>Rest</span><b id="restT">1:30</b><button id="restSkip">Skip</button></div></div>
+  <div class="cfoot"><button class="btn ghost" id="wPrev">Back</button><button class="btn" id="wNext">Next exercise</button></div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="lvup" id="lvup"><div class="lvcard" id="lvcard"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
